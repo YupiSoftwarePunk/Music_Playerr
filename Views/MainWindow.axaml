@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MusicPlayer.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MusicPlayer.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="MusicPlayer">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*" />
+			<ColumnDefinition Width="*" />
+			<ColumnDefinition Width="400" />
+			<ColumnDefinition Width="*" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
+
+		<Grid.RowDefinitions>
+			<RowDefinition Height="50"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="50"/>
+			<RowDefinition Height="50"/>
+		</Grid.RowDefinitions>
+
+
+		<Border Grid.Column="0"  Grid.Row="1" Grid.RowSpan="2" Background="LightBlue">
+			<TextBlock Text="альбомы" HorizontalAlignment="Center"
+					   VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" Background="LightGreen">
+			<TextBlock Text="предыдущий трек"
+			HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="2" Grid.Row="0">
+			<TextBlock Text="Громкость"
+		HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="2" Grid.Row="1" Grid.RowSpan="2" Background="LightCoral">
+			<TextBlock Text="текущий трек"
+		HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="2" Grid.Row="2" >
+			<TextBlock Text="Назад				Пауза				Вперед" HorizontalAlignment="Center"
+					   VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="3" Grid.Row="1" Grid.RowSpan="2" Background="Aqua">
+			<TextBlock Text="следующий трек" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="4" Grid.Row="1" Grid.RowSpan="2" Background="Bisque">
+			<TextBlock Text="текст" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+
+		<Border Grid.Column="4" Grid.Row="2">
+			<TextBlock Text="Эквалайзер, настройки" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		</Border>
+	</Grid>
+
+
+</Window>
